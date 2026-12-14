@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Discount Calculator</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
+
+:root {
+  --bg:#080b16;
+  --panel:#101629;
+  --cyan:#00eaff;
+  --purple:#a855f7;
+  --text:#edf4ff;
+  --muted:#8795b0;
+  --green:#32f5b0;
+  --border:rgba(0,234,255,.18);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 0%,rgba(0,234,255,.09),transparent 38%),
+    radial-gradient(ellipse at 90% 10%,rgba(168,85,247,.12),transparent 35%);
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+
+.app {
+  max-width:1250px;
+  margin:auto;
+  padding:28px 22px 60px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:28px;
+  flex-wrap:wrap;
+}
+
+.brand {display:flex;align-items:center;gap:13px}
+
+.logo {
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+  background:rgba(0,234,255,.08);
+  box-shadow:0 0 20px rgba(0,234,255,.18);
+}
+
+h1 {
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(17px,3vw,24px);
+  letter-spacing:1px;
+}
+
+h1 span {color:var(--cyan)}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:5px;
+}
+
+.status {
+  font-size:11px;
+  color:var(--green);
+  border:1px solid rgba(50,245,176,.3);
+  background:rgba(50,245,176,.07);
+  padding:9px 13px;
+  border-radius:30px;
+}
+
+/* MAIN RESULT AT TOP */
+
+.hero-result {
+  background:linear-gradient(120deg,rgba(0,234,255,.10),rgba(168,85,247,.13));
+  border:1px solid rgba(0,234,255,.38);
+  border-radius:18px;
+  padding:26px;
+  margin-bottom:23px;
+  box-shadow:0 0 25px rgba(0,234,255,.06);
+}
+
+.hero-label {
+  color:var(--cyan);
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  letter-spacing:2px;
+  text-align:center;
+}
+
+.hero-price {
+  text-align:center;
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(32px,6vw,52px);
+  color:var(--cyan);
+  margin:13px 0 22px;
+  text-shadow:0 0 20px rgba(0,234,255,.28);
+  overflow-wrap:anywhere;
+}
+
+.hero-details {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.hero-detail {
+  text-align:center;
+  padding:13px 8px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  background:rgba(5,10,25,.4);
+}
+
+.hero-detail small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:8px;
+}
+
+.hero-detail strong {
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:20px;
+  align-items:start;
+}
+
+.card {
+  background:rgba(16,22,41,.95);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:23px;
+  margin-bottom:18px;
+}
+
+.card-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:21px;
+  gap:10px;
+}
+
+.card-title h2 {font-size:15px}
+
+.card-title small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+label {
+  display:block;
+  color:#aab8d0;
+  font-size:11px;
+  margin-bottom:8px;
+}
+
+.field {margin-bottom:17px}
+
+input {
+  width:100%;
+  padding:13px 14px;
+  color:white;
+  background:#0a1020;
+  border:1px solid #26344f;
+  border-radius:9px;
+  outline:none;
+  transition:.2s;
+  min-width:0;
+}
+
+input:focus {
+  border-color:var(--cyan);
+  box-shadow:0 0 12px rgba(0,234,255,.13);
+}
+
+input::placeholder {color:#52617c}
+
+.grid2 {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.btn {
+  padding:12px 17px;
+  border:0;
+  border-radius:8px;
+  font-weight:700;
+  font-size:12px;
+  transition:.2s;
+}
+
+.btn-primary {
+  background:linear-gradient(100deg,var(--cyan),#38a9ff);
+  color:#06111b;
+  box-shadow:0 0 16px rgba(0,234,255,.16);
+}
+
+.btn-primary:hover {
+  box-shadow:0 0 25px rgba(0,234,255,.4);
+}
+
+.btn-purple {
+  color:white;
+  background:linear-gradient(100deg,#7136ca,var(--purple));
+}
+
+.btn-outline {
+  color:var(--cyan);
+  border:1px solid var(--border);
+  background:transparent;
+}
+
+.btn-danger {
+  color:#ff788b;
+  border:1px solid rgba(255,100,130,.3);
+  background:transparent;
+}
+
+.full {width:100%}
+
+.discount-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:15px;
+}
+
+.chip {
+  background:rgba(168,85,247,.1);
+  color:#c89aff;
+  border:1px solid rgba(168,85,247,.4);
+  padding:7px 11px;
+  border-radius:30px;
+  font-size:11px;
+}
+
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:20px;
+}
+
+.tab {
+  border:1px solid #26344f;
+  border-radius:8px;
+  padding:10px 13px;
+  background:transparent;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.tab.active {
+  color:var(--cyan);
+  border-color:var(--cyan);
+  background:rgba(0,234,255,.07);
+}
+
+.tool-panel {display:none}
+.tool-panel.active {display:block}
+
+.history-item {
+  border:1px solid #26344f;
+  border-radius:9px;
+  padding:13px;
+  margin-bottom:11px;
+}
+
+.history-item .top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:11px;
+}
+
+.history-item small {
+  display:block;
+  color:var(--muted);
+  margin-top:8px;
+  font-size:10px;
+}
+
+.history-item .saved {
+  color:var(--green);
+}
+
+.history-actions {
+  display:flex;
+  gap:7px;
+  margin-top:10px;
+}
+
+.history-actions button {
+  padding:6px 9px;
+  font-size:10px;
+}
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:25px 10px;
+  font-size:12px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:480px;
+}
+
+th,td {
+  padding:12px 9px;
+  text-align:left;
+  border-bottom:1px solid #26344f;
+  font-size:11px;
+}
+
+th {color:var(--cyan)}
+
+.table-wrap {overflow-x:auto}
+
+.bulk-input {
+  width:90px;
+  padding:8px;
+}
+
+footer {
+  text-align:center;
+  color:#566580;
+  font-size:10px;
+  margin-top:35px;
+}
+
+@media(max-width:850px) {
+  .layout {grid-template-columns:1fr}
+}
+
+@media(max-width:550px) {
+  .app {padding:20px 13px 40px}
+  .card {padding:17px}
+  .hero-result {padding:20px 12px}
+  .hero-details {gap:6px}
+  .hero-detail {padding:11px 4px}
+  .hero-detail small {font-size:9px}
+  .hero-detail strong {font-size:11px}
+  .grid2 {gap:9px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">％</div>
+    <div>
+      <h1>NEON <span>DISCOUNT</span></h1>
+      <div class="subtitle">CALCULATOR / SMART PRICE TOOLS</div>
+    </div>
+  </div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<!-- FINAL PRICE DISPLAY -->
+
+<section class="hero-result">
+  <div class="hero-label">FINAL DISCOUNTED PRICE</div>
+  <div class="hero-price" id="heroPrice">₱0.00</div>
+
+  <div class="hero-details">
+    <div class="hero-detail">
+      <small>ORIGINAL TOTAL</small>
+      <strong id="heroOriginal">₱0.00</strong>
+    </div>
+    <div class="hero-detail">
+      <small>TOTAL SAVINGS</small>
+      <strong class="green" id="heroSavings">₱0.00</strong>
+    </div>
+    <div class="hero-detail">
+      <small>DISCOUNT RATE</small>
+      <strong class="purple" id="heroDiscount">0%</strong>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+
+<main>
+
+<!-- MAIN CALCULATOR -->
+
+<div class="card">
+  <div class="card-title">
+    <h2>⚡ Main Discount Calculator</h2>
+    <small>01 / CALCULATE</small>
+  </div>
+
+  <div class="grid2">
+    <div class="field">
+      <label>Original Price (₱)</label>
+      <input type="number" id="price" min="0" step="0.01" placeholder="Enter price">
+    </div>
+    <div class="field">
+      <label>Quantity</label>
+      <input type="number" id="quantity" min="1" step="1" value="1">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Discount Percentage (%)</label>
+    <input type="number" id="discount" min="0" max="100" step="0.01" placeholder="Example: 20">
+  </div>
+
+  <div class="discount-list">
+    <button class="chip" onclick="setDiscount(5)">5%</button>
+    <button class="chip" onclick="setDiscount(10)">10%</button>
+    <button class="chip" onclick="setDiscount(15)">15%</button>
+    <button class="chip" onclick="setDiscount(20)">20%</button>
+    <button class="chip" onclick="setDiscount(30)">30%</button>
+    <button class="chip" onclick="setDiscount(50)">50%</button>
+  </div>
+
+  <div class="field">
+    <label>Additional Discount (%) - Optional</label>
+    <input type="number" id="discount2" min="0" max="100" step="0.01" placeholder="Example: 10">
+  </div>
+
+  <button class="btn btn-primary full" onclick="calculateMain()">
+    CALCULATE DISCOUNT →
+  </button>
+
+  <div style="margin-top:13px">
+    <button class="btn btn-outline full" onclick="resetCalculator()">
+      RESET INPUTS
+    </button>
+  </div>
+
+  <div id="mainDetails" style="display:none;margin-top:20px">
+    <div class="card-title">
+      <h2>Calculation Details</h2>
+      <small>RESULT BREAKDOWN</small>
+    </div>
+    <div class="history-item">
+      <div class="top"><span>Price per item</span><strong id="detailPrice"></strong></div>
+      <small id="detailQuantity"></small>
+    </div>
+    <div class="history-item">
+      <div class="top"><span>First Discount</span><strong id="detailDiscount1"></strong></div>
+      <small id="detailDiscount1Amount"></small>
+    </div>
+    <div class="history-item">
+      <div class="top"><span>Additional Discount</span><strong id="detailDiscount2"></strong></div>
+      <small id="detailDiscount2Amount"></small>
+    </div>
+    <div class="history-item">
+      <div class="top"><span>Final Price Per Item</span><strong class="cyan" id="detailFinalItem"></strong></div>
+    </div>
+    <div class="history-item">
+      <div class="top"><span>Total Savings</span><strong class="saved" id="detailSavings"></strong></div>
+    </div>
+    <small style="color:var(--green);font-size:10px">
+      ✓ Calculation automatically recorded in history.
+    </small>
+  </div>
+</div>
+
+<!-- ADVANCED TOOLS -->
+
+<div class="card">
+  <div class="card-title">
+    <h2>🧮 Advanced Price Tools</h2>
+    <small>02 / TOOLS</small>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('compare',this)">COMPARE</button>
+    <button class="tab" onclick="openTab('bulk',this)">BULK</button>
+  </div>
+
+  <!-- PRICE COMPARISON -->
+
+  <div class="tool-panel active" id="compare">
+    <div class="grid2">
+      <div class="field">
+        <label>Original Price (₱)</label>
+        <input type="number" id="compareOriginal" min="0" step="0.01" placeholder="Original">
+      </div>
+      <div class="field">
+        <label>Sale Price (₱)</label>
+        <input type="number" id="compareSale" min="0" step="0.01" placeholder="Sale">
+      </div>
+    </div>
+
+    <button class="btn btn-purple full" onclick="comparePrices()">
+      COMPARE PRICES
+    </button>
+
+    <div id="compareResult" style="display:none;margin-top:18px">
+      <div class="history-item">
+        <div class="top"><span>Original Price</span><strong id="compareOriginalResult"></strong></div>
+      </div>
+      <div class="history-item">
+        <div class="top"><span>Sale Price</span><strong class="cyan" id="compareFinal"></strong></div>
+      </div>
+      <div class="history-item">
+        <div class="top"><span>You Save</span><strong class="saved" id="compareSaving"></strong></div>
+        <small id="comparePercent"></small>
+      </div>
+      <small style="color:var(--green);font-size:10px">
+        ✓ Comparison automatically recorded in history.
+      </small>
+    </div>
+  </div>
+
+  <!-- BULK CALCULATOR -->
+
+  <div class="tool-panel" id="bulk">
+    <div class="card-title">
+      <h2>Bulk Product Calculator</h2>
+      <button class="btn btn-outline" onclick="addBulkRow()">+ ADD ITEM</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price ₱</th>
+            <th>Qty</th>
+            <th>Discount %</th>
+            <th>Final ₱</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="bulkBody"></tbody>
+      </table>
+    </div>
+
+    <button class="btn btn-purple full" style="margin-top:15px" onclick="calculateBulk()">
+      CALCULATE ALL ITEMS
+    </button>
+
+    <div id="bulkResult" style="display:none;margin-top:18px">
+      <div class="history-item">
+        <div class="top"><span>Original Total</span><strong id="bulkOriginal"></strong></div>
+      </div>
+      <div class="history-item">
+        <div class="top"><span>Total Savings</span><strong class="saved" id="bulkSavings"></strong></div>
+      </div>
+      <div class="history-item">
+        <div class="top"><span>Grand Total</span><strong class="cyan" id="bulkFinal"></strong></div>
+      </div>
+      <small style="color:var(--green);font-size:10px">
+        ✓ Bulk calculation automatically recorded in history.
+      </small>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- CALCULATION HISTORY -->
+
+<aside>
+  <div class="card">
+    <div class="card-title">
+      <h2>📁 Calculation History</h2>
+      <small id="historyCount">0 RECORDS</small>
+    </div>
+
+    <div id="historyList">
+      <div class="empty">No calculations recorded yet.</div>
+    </div>
+
+    <button class="btn btn-danger full" onclick="clearHistory()">
+      CLEAR ALL HISTORY
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <h2>⌁ Quick Reference</h2>
+    </div>
+    <div class="history-item"><div class="top"><span>5% Discount</span><strong>× 0.95</strong></div></div>
+    <div class="history-item"><div class="top"><span>10% Discount</span><strong>× 0.90</strong></div></div>
+    <div class="history-item"><div class="top"><span>15% Discount</span><strong>× 0.85</strong></div></div>
+    <div class="history-item"><div class="top"><span>20% Discount</span><strong>× 0.80</strong></div></div>
+    <div class="history-item"><div class="top"><span>30% Discount</span><strong>× 0.70</strong></div></div>
+    <div class="history-item"><div class="top"><span>50% Discount</span><strong>× 0.50</strong></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><h2>System Information</h2></div>
+    <div class="history-item"><div class="top"><span>Application</span><strong>Neon Discount</strong></div></div>
+    <div class="history-item"><div class="top"><span>Version</span><strong>1.1.0</strong></div></div>
+    <div class="history-item"><div class="top"><span>Currency</span><strong>PHP (₱)</strong></div></div>
+    <div class="history-item"><div class="top"><span>Storage</span><strong>Local Browser</strong></div></div>
+  </div>
+</aside>
+
+</div>
+
+<footer>
+  NEON DISCOUNT CALCULATOR © 2026 · SMARTER PRICING, BETTER SAVINGS.
+</footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const money = value => '₱' + value.toLocaleString('en-PH',{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+});
+
+const num = id => Number($(id).value);
+
+let mainData = null;
+let bulkData = null;
+let history = [];
+
+try {
+  history = JSON.parse(localStorage.getItem('neonDiscountHistory')) || [];
+  if (!Array.isArray(history)) history = [];
+} catch(e) {
+  history = [];
+}
+
+function valid(value) {
+  return Number.isFinite(value) && value >= 0;
+}
+
+function setDiscount(value) {
+  $('discount').value = value;
+}
+
+function openTab(id,button) {
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  $(id).classList.add('active');
+  button.classList.add('active');
+}
+
+function updateHero(original,final,discount) {
+  $('heroPrice').textContent = money(final);
+  $('heroOriginal').textContent = money(original);
+  $('heroSavings').textContent = money(original-final);
+  $('heroDiscount').textContent = discount.toFixed(2)+'%';
+}
+
+function calculateMain() {
+  const price = num('price');
+  const quantity = num('quantity');
+  const d1 = num('discount');
+  const d2 = $('discount2').value === '' ? 0 : num('discount2');
+
+  if (
+    $('price').value === '' ||
+    $('discount').value === '' ||
+    !valid(price) || price <= 0 ||
+    !Number.isInteger(quantity) || quantity < 1 ||
+    !valid(d1) || d1 > 100 ||
+    !valid(d2) || d2 > 100
+  ) {
+    alert('Please enter valid prices, quantities and discounts.');
+    return;
+  }
+
+  const discountedPrice = price*(1-d1/100)*(1-d2/100);
+  const originalTotal = price*quantity;
+  const finalTotal = discountedPrice*quantity;
+  const savings = originalTotal-finalTotal;
+  const effective = (1-discountedPrice/price)*100;
+
+  mainData = {
+    name:'Main Discount',
+    original:originalTotal,
+    final:finalTotal,
+    savings:savings,
+    discount:effective,
+    date:new Date().toLocaleString(),
+    quantity:quantity
+  };
+
+  updateHero(originalTotal,finalTotal,effective);
+
+  $('mainDetails').style.display='block';
+
+  $('detailPrice').textContent=money(price);
+  $('detailQuantity').textContent='Quantity: '+quantity;
+  $('detailDiscount1').textContent=d1+'%';
+  $('detailDiscount1Amount').textContent='First discount amount: '+money(price*d1/100);
+  $('detailDiscount2').textContent=d2+'%';
+  $('detailDiscount2Amount').textContent='Additional discount applied successively.';
+  $('detailFinalItem').textContent=money(discountedPrice);
+  $('detailSavings').textContent=money(savings);
+
+  // Automatically save every successful calculation.
+  addHistory(mainData);
+}
+
+function resetCalculator() {
+  $('price').value='';
+  $('quantity').value=1;
+  $('discount').value='';
+  $('discount2').value='';
+  mainData=null;
+
+  $('heroPrice').textContent=money(0);
+  $('heroOriginal').textContent=money(0);
+  $('heroSavings').textContent=money(0);
+  $('heroDiscount').textContent='0%';
+  $('mainDetails').style.display='none';
+}
+
+function comparePrices() {
+  const original=num('compareOriginal');
+  const sale=num('compareSale');
+
+  if (
+    $('compareOriginal').value==='' ||
+    $('compareSale').value==='' ||
+    !valid(original) || original<=0 ||
+    !valid(sale) || sale>original
+  ) {
+    alert('Enter valid prices. Sale price must not exceed original price.');
+    return;
+  }
+
+  const savings=original-sale;
+  const discount=savings/original*100;
+
+  $('compareResult').style.display='block';
+  $('compareOriginalResult').textContent=money(original);
+  $('compareFinal').textContent=money(sale);
+  $('compareSaving').textContent=money(savings);
+  $('comparePercent').textContent='Discount: '+discount.toFixed(2)+'%';
+
+  // Automatically save comparison.
+  addHistory({
+    name:'Price Comparison',
+    original:original,
+    final:sale,
+    savings:savings,
+    discount:discount,
+    date:new Date().toLocaleString(),
+    quantity:1
+  });
+
+  updateHero(original,sale,discount);
+}
+
+function addBulkRow() {
+  const row=document.createElement('tr');
+
+  row.innerHTML=`
+    <td><input class="bulk-input product" placeholder="Product"></td>
+    <td><input class="bulk-input bp" type="number" min="0" step="0.01" placeholder="0"></td>
+    <td><input class="bulk-input bq" type="number" min="1" step="1" value="1"></td>
+    <td><input class="bulk-input bd" type="number" min="0" max="100" step="0.01" value="0"></td>
+    <td class="bf">—</td>
+    <td><button class="btn btn-danger" onclick="this.closest('tr').remove();$('bulkResult').style.display='none'">×</button></td>
+  `;
+
+  $('bulkBody').appendChild(row);
+}
+
+function calculateBulk() {
+  const rows=[...$('bulkBody').rows];
+
+  if (!rows.length) {
+    alert('Add at least one product.');
+    return;
+  }
+
+  let original=0;
+  let final=0;
+  const items=[];
+
+  for (const row of rows) {
+    const name=row.querySelector('.product').value.trim()||'Product';
+    const price=Number(row.querySelector('.bp').value);
+    const qty=Number(row.querySelector('.bq').value);
+    const discount=Number(row.querySelector('.bd').value);
+
+    if (
+      row.querySelector('.bp').value==='' ||
+      !valid(price) ||
+      !Number.isInteger(qty) || qty<1 ||
+      !valid(discount) || discount>100
+    ) {
+      alert('Check all product prices, quantities and discounts.');
+      return;
+    }
+
+    const before=price*qty;
+    const after=before*(1-discount/100);
+
+    row.querySelector('.bf').textContent=money(after);
+
+    original+=before;
+    final+=after;
+
+    items.push({name,price,qty,discount,final:after});
+  }
+
+  const savings=original-final;
+  const effective=original ? savings/original*100 : 0;
+
+  bulkData={
+    name:'Bulk Calculation ('+items.length+' items)',
+    original:original,
+    final:final,
+    savings:savings,
+    discount:effective,
+    date:new Date().toLocaleString(),
+    quantity:items.reduce((sum,item)=>sum+item.qty,0)
+  };
+
+  $('bulkResult').style.display='block';
+  $('bulkOriginal').textContent=money(original);
+  $('bulkSavings').textContent=money(savings);
+  $('bulkFinal').textContent=money(final);
+
+  // Automatically save bulk calculation.
+  addHistory(bulkData);
+  updateHero(original,final,effective);
+}
+
+function addHistory(data) {
+  history.unshift(data);
+  history=history.slice(0,200);
+
+  try {
+    localStorage.setItem('neonDiscountHistory',JSON.stringify(history));
+  } catch(e) {
+    alert('Browser storage is full. Please export or clear old history.');
+  }
+
+  renderHistory();
+}
+
+function renderHistory() {
+  $('historyCount').textContent=history.length+' RECORDS';
+
+  if (!history.length) {
+    $('historyList').innerHTML=
+      '<div class="empty">No calculations recorded yet.</div>';
+    return;
+  }
+
+  $('historyList').innerHTML=history.map((item,index)=>`
+    <div class="history-item">
+      <div class="top">
+        <strong>${escapeHTML(item.name)}</strong>
+        <strong class="cyan">${money(item.final)}</strong>
+      </div>
+      <small>Original: ${money(item.original)}</small>
+      <small class="saved">Savings: ${money(item.savings)}</small>
+      <small>Discount: ${(Number(item.discount)||0).toFixed(2)}%</small>
+      <small>${escapeHTML(item.date)}</small>
+      <div class="history-actions">
+        <button class="btn btn-outline" onclick="loadHistory(${index})">VIEW</button>
+        <button class="btn btn-danger" onclick="deleteHistory(${index})">DELETE</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function loadHistory(index) {
+  const item=history[index];
+  if (!item) return;
+
+  updateHero(item.original,item.final,item.discount||0);
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteHistory(index) {
+  history.splice(index,1);
+  localStorage.setItem('neonDiscountHistory',JSON.stringify(history));
+  renderHistory();
+}
+
+function clearHistory() {
+  if (!history.length) return;
+
+  if (confirm('Are you sure you want to delete all calculation records?')) {
+    history=[];
+    localStorage.setItem('neonDiscountHistory','[]');
+    renderHistory();
+  }
+}
+
+renderHistory();
+addBulkRow();
+</script>
+</body>
+</html>
